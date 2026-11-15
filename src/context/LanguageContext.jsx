@@ -1,4 +1,5 @@
-import React, { createContext, useState, useContext } from 'react';
+import { useState } from 'react';
+import { LanguageContext } from './useLanguage';
 
 const translations = {
   es: {
@@ -16,7 +17,14 @@ const translations = {
       btnPortfolio: "Ver Portafolio",
       btnAbout: "Sobre Mí",
       audioSync: "Sincronizar Audio PC",
-      audioStop: "Detener Efecto"
+      audioStop: "Detener Efecto",
+      btnTalk: "Hablemos",
+      conceptArt: "Arte conceptual original",
+      introLabel: "Presentación",
+      exploreWork: "Explorar mi trabajo",
+      workTitle: "Del código a lo real.",
+      allProjects: "Todos los proyectos",
+      profileTitle: "Más allá de la pantalla."
     },
     about: {
       title: "Sobre Mí",
@@ -154,7 +162,14 @@ const translations = {
       btnPortfolio: "View Portfolio",
       btnAbout: "About Me",
       audioSync: "Sync PC Audio",
-      audioStop: "Stop Effect"
+      audioStop: "Stop Effect",
+      btnTalk: "Let’s talk",
+      conceptArt: "Original concept art",
+      introLabel: "Introduction",
+      exploreWork: "Explore my work",
+      workTitle: "From code to real life.",
+      allProjects: "All projects",
+      profileTitle: "Beyond the screen."
     },
     about: {
       title: "About Me",
@@ -279,7 +294,7 @@ const translations = {
   }
 };
 
-const LanguageContext = createContext();
+
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguage] = useState('es');
@@ -296,5 +311,3 @@ export const LanguageProvider = ({ children }) => {
     </LanguageContext.Provider>
   );
 };
-
-export const useLanguage = () => useContext(LanguageContext);
