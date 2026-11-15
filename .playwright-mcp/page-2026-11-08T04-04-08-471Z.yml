@@ -1,0 +1,79 @@
+- generic [ref=f2e3]:
+  - link "Saltar al contenido" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e5]:
+    - generic [ref=f2e6]:
+      - link "EBVAM ZAMBRANA, Inicio" [ref=f2e7] [cursor=pointer]:
+        - /url: /
+        - text: ebvam
+        - generic [ref=f2e8]: ®
+      - navigation "Principal" [ref=f2e9]:
+        - link "Inicio" [ref=f2e10] [cursor=pointer]:
+          - /url: /
+        - link "Proyectos" [ref=f2e11] [cursor=pointer]:
+          - /url: /proyectos
+        - link "Habilidades" [ref=f2e12] [cursor=pointer]:
+          - /url: /skills
+        - link "Sobre Mí" [ref=f2e13] [cursor=pointer]:
+          - /url: /sobre-mi
+      - button "Switch to English" [ref=f2e15] [cursor=pointer]:
+        - generic [ref=f2e16]: ES
+        - generic [aria-hidden] [ref=f2e17]: /
+        - generic [ref=f2e18]: EN
+  - main [ref=f2e19]:
+    - generic [ref=f2e20]:
+      - generic [ref=f2e21]:
+        - heading "Ebvam Brandon Zambrana Via." [level=1] [ref=f2e22]: Ebvam BrandonZambrana Via.
+        - generic [ref=f2e23]:
+          - generic [ref=f2e24]:
+            - paragraph [ref=f2e25]: Estudiante de Software | Desarrollador Frontend & Backend
+            - paragraph [ref=f2e26]: Transformo ideas en código funcional. Aunque mi enfoque principal es el Frontend, tengo la capacidad de trabajar en el Backend para crear soluciones completas y escalables.
+            - generic [ref=f2e27]:
+              - link "Ver Portafolio" [ref=f2e28] [cursor=pointer]:
+                - /url: /proyectos
+              - link "Hablemos" [ref=f2e32] [cursor=pointer]:
+                - /url: https://wa.me/59178304012
+            - generic [ref=f2e36]:
+              - link "GitHub" [ref=f2e37] [cursor=pointer]:
+                - /url: https://github.com/ExoZed117
+              - link "LinkedIn" [ref=f2e40] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/zambrana-via-ebvam/
+              - link "WhatsApp" [ref=f2e43] [cursor=pointer]:
+                - /url: https://wa.me/59178304012
+          - button "Cambiar composición gráfica" [ref=f2e46] [cursor=pointer]:
+            - generic [ref=f2e78]:
+              - text: Explora la forma
+              - generic [aria-hidden] [ref=f2e79]: ↗
+        - generic [ref=f2e80]:
+          - paragraph [ref=f2e81]: Disponible para trabajar
+          - link "Explorar mi trabajo" [ref=f2e83] [cursor=pointer]:
+            - /url: "#selected-work"
+      - generic [ref=f2e86]:
+        - generic [ref=f2e87]:
+          - heading "Del código a lo real." [level=2] [ref=f2e88]
+          - link "Todos los proyectos" [ref=f2e89] [cursor=pointer]:
+            - /url: /proyectos
+        - link [ref=f2e93] [cursor=pointer]:
+          - /url: /proyectos
+          - generic [ref=f2e110]: Escudo Ciudadano
+          - generic [ref=f2e111]:
+            - paragraph [ref=f2e112]: Desarrollo Móvil & Web Full Stack
+            - heading "Escudo Ciudadano (Suite Integral)" [level=3] [ref=f2e113]
+            - paragraph [ref=f2e114]: Desarrollo individual de un ecosistema complejo de seguridad compuesto por 3 aplicaciones sincronizadas.
+            - generic [ref=f2e115]: Ver Portafolio
+      - generic [ref=f2e119]:
+        - heading "Más allá de la pantalla." [level=2] [ref=f2e120]
+        - generic [ref=f2e121]:
+          - paragraph [ref=f2e122]: Soy Ebvam Brandon, un desarrollador apasionado con un perfil multidisciplinario. Mi formación no solo abarca la ingeniería de software, sino que se complementa con experiencia en liderazgo militar y administración. Combino la disciplina táctica con la lógica de programación para resolver problemas complejos.
+          - link "Sobre Mí" [ref=f2e123] [cursor=pointer]:
+            - /url: /sobre-mi
+  - contentinfo [ref=f2e127]:
+    - generic [ref=f2e128]:
+      - heading "¿Creamos algo juntos?" [level=2] [ref=f2e129]
+      - link "Iniciar conversación" [ref=f2e130] [cursor=pointer]:
+        - /url: https://wa.me/59178304012
+    - generic [ref=f2e134]:
+      - paragraph [ref=f2e135]: © 2026 Ebvam Brandon Zambrana Via.Todos los derechos reservados.
+      - paragraph [ref=f2e136]: Hecho con React & Vite.
+      - link "GitHub" [ref=f2e137] [cursor=pointer]:
+        - /url: https://github.com/ExoZed117
