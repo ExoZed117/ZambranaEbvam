@@ -31,7 +31,7 @@ components:
 ---
 
 ## Overview
-Un racimo de cristales de obsidiana, renderizado en tiempo real, es el escenario de todo el sitio. Se ensambla al cargar, se fragmenta al bajar (un fragmento da un paso al frente por cada tema) y se vuelve a unir en el contacto.
+Un racimo de cristales de obsidiana, renderizado en tiempo real, es el escenario de todo el sitio. Se ensambla al cargar, se fragmenta al bajar (un fragmento da un paso al frente por cada tema y cada proyecto tiene una forma propia: escudo, procesador, señal de alarma, cruz, bucle, flecha, torre y grano de café) y se vuelve a unir en el contacto.
 
 ## Colors
 Solo grises sobre negro. La jerarquía se construye con luz, tamaño y peso, nunca con color.

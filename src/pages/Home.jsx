@@ -21,7 +21,7 @@ export default function Home() {
       </div>
     </Chapter>
 
-    {FEATURED.map((project, i) => <ProjectChapter key={project.key} project={project} pose={`focus${i + 1}`} />)}
+    {FEATURED.map(project => <ProjectChapter key={project.key} project={project} />)}
 
     <Chapter id="mas" pose="scatter" label={t.home.btnAbout}>
       <Title lines={[t.home.profileTitle]} />

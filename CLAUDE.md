@@ -11,7 +11,8 @@ Comandos: `npm run dev` · `npm run lint` · `npm run build`.
 
 ## Escena 3D
 - `src/scene/engine.js` (WebGL2, poses y render) y `src/scene/Stage.jsx` (canvas, scroll, índice lateral).
-- Cada página es una lista de `<Chapter pose="…">`: `cluster`, `focus0`…`focus4`, `scatter`, `end`. Añadir una sección = elegir su pose.
+- Cada página es una lista de `<Chapter pose="…">`: `cluster`, `focus0`…`focus4`, `project:<key>`, `scatter`, `end`. Añadir una sección = elegir su pose.
+- Cada proyecto tiene su forma en `src/scene/shapes.js` (misma clave que en `data/projects.js`): un proyecto nuevo necesita su forma.
 - Siempre: botón de pausa, sin bucle con la pestaña oculta, `prefers-reduced-motion` = fotograma fijo por capítulo, y respaldo `public/media/crystals.jpg` si no hay WebGL2.
 - No añadir efectos encima de la escena: es el único momento protagonista. Controles: transform/opacity, ≤300ms.
 

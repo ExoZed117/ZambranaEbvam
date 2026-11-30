@@ -2,12 +2,12 @@ import { useLanguage } from '../context/useLanguage';
 import { LINK_LABELS_EN } from '../data/projects';
 import Chapter, { Title } from './Chapter';
 
-export default function ProjectChapter({ project, pose }) {
+export default function ProjectChapter({ project }) {
   const { t, language } = useLanguage();
   const copy = t.projects.list[project.key];
   const stack = (language === 'en' ? project.stack.replaceAll('Base de Datos', 'Database') : project.stack).split(' / ');
 
-  return <Chapter id={project.key} pose={pose} label={copy.title}>
+  return <Chapter id={project.key} pose={`project:${project.key}`} label={copy.title}>
     <Title lines={[copy.title]} />
     <p className="kind">{copy.type}</p>
     {copy.points

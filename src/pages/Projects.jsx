@@ -12,8 +12,7 @@ export default function Projects() {
       <p className="lead">{t.projects.subtitle}</p>
       <ol className="index">{PROJECTS.map(project => <li key={project.key}><a href={`#${project.key}`}>{t.projects.list[project.key].title}</a></li>)}</ol>
     </Chapter>
-    {/* Four shards take turns standing forward. */}
-    {PROJECTS.map((project, i) => <ProjectChapter key={project.key} project={project} pose={`focus${(i % 4) + 1}`} />)}
+    {PROJECTS.map(project => <ProjectChapter key={project.key} project={project} />)}
     <Contact />
   </>;
 }

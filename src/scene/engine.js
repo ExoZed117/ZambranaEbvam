@@ -1,5 +1,7 @@
 // Hand-written WebGL2 scene (no 3D library): an obsidian crystal cluster that breaks apart on scroll.
 
+import { crystal, seeded, PROJECT_SHAPES } from './shapes';
+
 const VERT = `#version 300 es
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec3 aBary;
@@ -100,37 +102,6 @@ const rotZ = a => [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0,
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 
-const seeded = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
-// A faceted crystal: pointed top and bottom over an irregular prism.
-function crystal({ sides, radius, body, top, bottom, seed }) {
-  const rand = seeded(seed);
-  const ring = y => Array.from({ length: sides }, (_, i) => {
-    const a = (i / sides) * Math.PI * 2 + (rand() - 0.5) * 0.35;
-    const r = radius * (0.78 + rand() * 0.42);
-    return [Math.cos(a) * r, y + (rand() - 0.5) * body * 0.22, Math.sin(a) * r];
-  });
-  const upper = ring(body / 2);
-  const lower = ring(-body / 2);
-  const apex = [(rand() - 0.5) * radius * 0.7, body / 2 + top, (rand() - 0.5) * radius * 0.7];
-  const base = [(rand() - 0.5) * radius * 0.4, -body / 2 - bottom, (rand() - 0.5) * radius * 0.4];
-  const data = [];
-  const tri = (a, b, c, hide = -1) => [a, b, c].forEach((p, i) => {
-    const bary = [0, 0, 0];
-    bary[i] = 1;
-    if (hide >= 0) bary[hide] = 1; // suppress the diagonal inside a flat side
-    data.push(...p, ...bary);
-  });
-  for (let i = 0; i < sides; i += 1) {
-    const j = (i + 1) % sides;
-    tri(apex, upper[j], upper[i]);
-    tri(upper[i], upper[j], lower[j], 1);
-    tri(upper[i], lower[j], lower[i], 2);
-    tri(base, lower[i], lower[j]);
-  }
-  return new Float32Array(data);
-}
-
 // Poses: [x, y, z, rotX, rotY, rotZ, scale, light]
 const CLUSTER = [
   [0, 0.05, 0, 0, 0.35, -0.09, 1, 1],
@@ -147,10 +118,24 @@ const SCATTER = [
   [2.4, -1.7, -2.8, 0.7, 3.2, -0.8, 0.85, 0.28],
 ];
 const FOCUS = [0, 0, 1.15, 0.12, 0, -0.16, 1.42, 1.15];
+const PROJECT_KEYS = Object.keys(PROJECT_SHAPES);
+const FIRST_SHAPE = CLUSTER.length;       // mesh index of the first project shape
+const STORED = [0, -1.6, -2.4, 0, -1.2, 0, 0, 1]; // a project shape waiting, scaled to nothing
+const stored = () => PROJECT_KEYS.map(() => STORED);
 
 // Named poses. Pages script the scene by listing one name per section:
-// cluster (assembled), focus0..focus4 (one shard steps forward), scatter (background), end (reassembled, centred).
+// cluster (assembled), focus0..focus4 (one shard steps forward), project:<key> (that project's shape steps
+// forward), scatter (background), end (reassembled, centred). Returns one pose per mesh.
 function posesFor(name = 'cluster') {
+  if (name.startsWith('project:')) {
+    const key = name.slice(8);
+    const shapes = PROJECT_KEYS.map(k => (k === key ? [0, 0.1, 1.15, PROJECT_SHAPES[k].tilt[0], 0, PROJECT_SHAPES[k].tilt[1], 0.9, 1.15] : STORED));
+    return [...SCATTER, ...shapes];
+  }
+  return [...clusterPoses(name), ...stored()];
+}
+
+function clusterPoses(name) {
   if (name.startsWith('focus')) {
     const index = Number(name.slice(5)) || 0;
     const tilt = index % 2 ? -0.28 : 0.24;
@@ -203,7 +188,9 @@ export function createScene(canvas, { reduced = false } = {}) {
       { sides: 5, radius: 0.38, body: 1.05, top: 0.65, bottom: 0.35, seed: 37 },
       { sides: 6, radius: 0.34, body: 1.2, top: 0.55, bottom: 0.4, seed: 41 },
       { sides: 5, radius: 0.32, body: 1.3, top: 0.7, bottom: 0.35, seed: 59 },
-    ].map(spec => vao(crystal(spec), [[0, 0], [1, 12]], 24));
+    ].map(spec => crystal(spec))
+      .concat(PROJECT_KEYS.map(key => PROJECT_SHAPES[key].build()))
+      .map(data => vao(data, [[0, 0], [1, 12]], 24));
     const rand = seeded(97);
     const points = new Float32Array(DUST * 3);
     for (let i = 0; i < DUST; i += 1) points.set([(rand() - 0.5) * 14, (rand() - 0.5) * 8, (rand() - 0.5) * 9 - 1], i * 3);
@@ -215,8 +202,9 @@ export function createScene(canvas, { reduced = false } = {}) {
 
   let chapter = 0;          // continuous scroll position in chapters
   let script = ['cluster'];
-  const spin = [0, 0, 0, 0, 0];
-  const current = posesFor('cluster').map((p, i) => (reduced ? [...p] : [SCATTER[i][0] * 1.8, SCATTER[i][1] * 1.8, p[2] - 2, p[3] + 1.4, p[4] - 2, p[5], p[6], 0]));
+  const spin = new Array(FIRST_SHAPE).fill(0);
+  // On first load the cluster flies in from a wide scatter.
+  const current = posesFor('cluster').map((p, i) => (reduced || i >= FIRST_SHAPE ? [...p] : [SCATTER[i][0] * 1.8, SCATTER[i][1] * 1.8, p[2] - 2, p[3] + 1.4, p[4] - 2, p[5], p[6], 0]));
   const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   const shift = { x: 0, y: 0 };
   let paused = false;
@@ -240,7 +228,7 @@ export function createScene(canvas, { reduced = false } = {}) {
   const draw = (now) => {
     frame = 0;
     if (gl.isContextLost()) return;
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0.016; // keeps pace on slow devices
     last = now;
     const idle = !paused && !reduced;
     if (idle) time += dt;
@@ -253,7 +241,8 @@ export function createScene(canvas, { reduced = false } = {}) {
     const b = posesFor(to);
     const t = ease(at - Math.floor(at));
     const nearest = script[Math.round(at)];
-    const focusIndex = nearest.startsWith('focus') ? Number(nearest.slice(5)) : -1;
+    let focusIndex = nearest.startsWith('focus') ? Number(nearest.slice(5)) : -1;
+    if (nearest.startsWith('project:')) focusIndex = FIRST_SHAPE + PROJECT_KEYS.indexOf(nearest.slice(8));
     let moving = false;
     current.forEach((pose, i) => pose.forEach((value, k) => {
       const goal = lerp(a[i][k], b[i][k], t);
@@ -289,14 +278,22 @@ export function createScene(canvas, { reduced = false } = {}) {
     gl.uniform1f(u.uTime, time);
     meshes.forEach((mesh, i) => {
       const [x, y, z, rx, ry, rz, s, light] = current[i];
+      if (s < (i < FIRST_SHAPE ? 0.02 : 0.1)) return; // stored (or nearly stored) project shapes are not drawn
       const focused = focusIndex === i;
       const float = Math.sin(time * 0.7 + i * 1.9) * 0.05;
-      if (focused && idle) spin[i] += dt * 0.32; // accumulates, so losing focus never snaps
-      const sway = Math.sin(time * 0.2 + i) * 0.12;
-      const local = multiply(rotZ(rz), multiply(rotX(rx), multiply(rotY(ry + spin[i] + sway), scaling(s))));
+      let turn;
+      if (i < FIRST_SHAPE) {
+        if (focused && idle) spin[i] += dt * 0.32; // accumulates, so losing focus never snaps
+        turn = spin[i] + Math.sin(time * 0.2 + i) * 0.12;
+      } else {
+        turn = Math.sin(time * 0.45) * 0.7; // swings instead of spinning, so the silhouette stays readable
+      }
+      const size = narrow && i >= FIRST_SHAPE ? s * 0.9 : s; // wide shapes must fit a phone
+      const local = multiply(rotZ(rz), multiply(rotX(rx), multiply(rotY(ry + turn), scaling(size))));
       gl.uniformMatrix4fv(u.uModel, false, multiply(group, multiply(translate(x, y + float, z), local)));
-      gl.uniform1f(u.uLight, light * (narrow ? 2.1 : 1));
-      gl.uniform1f(u.uEdge, focused ? 0.75 : 0.34);
+      const isShape = i >= FIRST_SHAPE;
+      gl.uniform1f(u.uLight, light * (narrow ? 2.1 : 1) * (isShape ? 1.25 : 1));
+      gl.uniform1f(u.uEdge, focused ? (isShape ? 1.15 : 0.75) : 0.34);
       gl.bindVertexArray(mesh.array);
       gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
     });
