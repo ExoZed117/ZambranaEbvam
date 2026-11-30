@@ -17,14 +17,16 @@ const translations = {
       btnPortfolio: "Ver Portafolio",
       btnAbout: "Sobre Mí",
       btnTalk: "Hablemos",
-      conceptArt: "Arte conceptual original",
-      introLabel: "Presentación",
-      exploreWork: "Explorar mi trabajo",
       workTitle: "Del código a lo real.",
       allProjects: "Todos los proyectos",
       profileTitle: "Más allá de la pantalla.",
+      lead: "Desarrollador frontend junior y estudiante de Ingeniería de Sistemas. Construyo interfaces responsivas y paneles administrativos, y estoy creciendo hacia full stack.",
+      contactTitle: "Hablemos",
+      contactText: "Disponible para trabajar. Cuéntame qué necesitas construir.",
+      whatsapp: "Escribir por WhatsApp",
+      code: "Ver código",
+      allSkills: "Ver habilidades",
       cvLink: "Descargar CV",
-      stackLabel: "Tecnologías con las que trabajo"
     },
     about: {
       title: "Sobre Mí",
@@ -103,7 +105,8 @@ const translations = {
         shield: {
           title: "Escudo Ciudadano (Suite Integral)",
           type: "Desarrollo Móvil & Web Full Stack",
-          desc: "Seguridad ciudadana y emergencias. Proyecto individual: panel web en React con mapas de calor y gráficos, API en Node.js con autenticación JWT y acceso por roles, y app policial, las tres sincronizadas."
+          desc: "Seguridad ciudadana y emergencias. Proyecto individual: panel web en React con mapas de calor y gráficos, API en Node.js con autenticación JWT y acceso por roles, y app policial, las tres sincronizadas.",
+          points: ["Panel administrativo en React con seguimiento de incidentes, mapas de calor y gráficos.", "API en Node.js y Express: autenticación JWT, acceso por roles y notificaciones push.", "Tres aplicaciones sincronizadas: panel web, app policial y API."]
         },
         wiltech: {
           title: "Wiltech Bolivia",
@@ -118,7 +121,8 @@ const translations = {
         nursing: {
           title: "Colegio de Enfermeras (Univalle)",
           type: "Sistema de Gestión Clínica",
-          desc: "Proyecto académico en equipo: panel web para historiales médicos con módulos de establecimientos, personal, medicamentos y prescripciones, reportes en PDF y manual técnico."
+          desc: "Proyecto académico en equipo: panel web para historiales médicos con módulos de establecimientos, personal, medicamentos y prescripciones, reportes en PDF y manual técnico.",
+          points: ["Panel web de historiales médicos con módulos de establecimientos, personal, medicamentos y prescripciones.", "Reportes descargables en PDF y manual técnico."]
         },
         loop: {
           title: "LoopShare",
@@ -172,14 +176,16 @@ const translations = {
       btnPortfolio: "View Portfolio",
       btnAbout: "About Me",
       btnTalk: "Let’s talk",
-      conceptArt: "Original concept art",
-      introLabel: "Introduction",
-      exploreWork: "Explore my work",
       workTitle: "From code to real life.",
       allProjects: "All projects",
       profileTitle: "Beyond the screen.",
+      lead: "Junior frontend developer and Systems Engineering student. I build responsive interfaces and admin dashboards, and I am growing into full stack work.",
+      contactTitle: "Let’s talk",
+      contactText: "Available for work. Tell me what you need to build.",
+      whatsapp: "Message me on WhatsApp",
+      code: "View code",
+      allSkills: "See skills",
       cvLink: "Download CV",
-      stackLabel: "Technologies I work with"
     },
     about: {
       title: "About Me",
@@ -258,7 +264,8 @@ const translations = {
         shield: {
           title: "Citizen Shield (Integral Suite)",
           type: "Mobile & Web Full Stack Dev",
-          desc: "Public safety and emergency management. Solo project: a React dashboard with heat maps and charts, a Node.js API with JWT authentication and role-based access, and a police app, all three synchronized."
+          desc: "Public safety and emergency management. Solo project: a React dashboard with heat maps and charts, a Node.js API with JWT authentication and role-based access, and a police app, all three synchronized.",
+          points: ["React admin dashboard with incident tracking, heat maps and charts.", "Node.js and Express API: JWT authentication, role-based access and push notifications.", "Three synchronized apps: web dashboard, police app and API."]
         },
         wiltech: {
           title: "Wiltech Bolivia",
@@ -273,7 +280,8 @@ const translations = {
         nursing: {
           title: "Nursing College (Univalle)",
           type: "Clinical Management System",
-          desc: "Academic team project: a web dashboard for medical records with modules for health facilities, staff, medicines and prescriptions, PDF reports and a technical manual."
+          desc: "Academic team project: a web dashboard for medical records with modules for health facilities, staff, medicines and prescriptions, PDF reports and a technical manual.",
+          points: ["Medical records dashboard with modules for health facilities, staff, medicines and prescriptions.", "Downloadable PDF reports and a technical manual."]
         },
         loop: {
           title: "LoopShare",
