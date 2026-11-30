@@ -16,15 +16,15 @@ const translations = {
       description: "Transformo ideas en código funcional. Aunque mi enfoque principal es el Frontend, tengo la capacidad de trabajar en el Backend para crear soluciones completas y escalables.",
       btnPortfolio: "Ver Portafolio",
       btnAbout: "Sobre Mí",
-      audioSync: "Sincronizar Audio PC",
-      audioStop: "Detener Efecto",
       btnTalk: "Hablemos",
       conceptArt: "Arte conceptual original",
       introLabel: "Presentación",
       exploreWork: "Explorar mi trabajo",
       workTitle: "Del código a lo real.",
       allProjects: "Todos los proyectos",
-      profileTitle: "Más allá de la pantalla."
+      profileTitle: "Más allá de la pantalla.",
+      cvLink: "Descargar CV",
+      stackLabel: "Tecnologías con las que trabajo"
     },
     about: {
       title: "Sobre Mí",
@@ -46,35 +46,41 @@ const translations = {
       },
       timelineTitle: "Formación & Experiencia",
       timeline: {
+        freelance: {
+          date: "2023 – Actualidad",
+          title: "Desarrollador de Software freelance e independiente",
+          place: "Cochabamba, Bolivia",
+          desc: "Sitios web, catálogos interactivos y landing pages para clientes; aplicaciones web y paneles administrativos; integración de APIs y servicios web."
+        },
         uni: {
-          date: "Actualidad",
-          title: "Ingeniería de Sistemas",
-          place: "UNIVALLE",
-          desc: "Formación avanzada en desarrollo de software, arquitectura de sistemas y gestión de proyectos tecnológicos."
+          date: "2023 – Actualidad",
+          title: "Licenciatura en Ingeniería de Sistemas Informáticos",
+          place: "UNIVALLE, en curso",
+          desc: "Formación en desarrollo de software, arquitectura de sistemas y gestión de proyectos tecnológicos."
         },
         tech: {
-          date: "Técnico",
-          title: "Técnico en Hardware & Mantenimiento",
-          place: "ING DATA COMP",
-          desc: "Especialista en ensamblado, diagnóstico y reparación de computadoras de escritorio, laptops e impresoras."
-        },
-        admin: {
-          date: "Gestión",
-          title: "Administración de Empresas",
-          place: "UMSS - Facultad de Economía (4 Semestres)",
-          desc: "Adquisición de bases sólidas en gestión de recursos, economía y organización empresarial."
+          date: "2021 – 2022",
+          title: "Técnico de Hardware y Asesor de Ventas",
+          place: "ING DATA COMP & PS Gamers, Cochabamba",
+          desc: "Diagnóstico, reparación, ensamblaje y mantenimiento de computadoras; soporte y asesoramiento a clientes sobre equipos y componentes."
         },
         gacip: {
-          date: "Voluntariado",
-          title: "GACIP - Policía Boliviana",
-          place: "Voluntario & Paramédico",
-          desc: "Servicio a la comunidad con instrucción en primeros auxilios y respuesta ante emergencias."
+          date: "2019 – 2021",
+          title: "Socorrista y Voluntario",
+          place: "GACIP, Policía Boliviana",
+          desc: "Servicio a la comunidad con instrucción en primeros auxilios y respuesta en equipo ante emergencias."
+        },
+        admin: {
+          date: "2019 – 2020",
+          title: "Administración de Empresas",
+          place: "UMSS, cuatro semestres cursados",
+          desc: "Bases en gestión de recursos, economía y organización empresarial."
         },
         military: {
-          date: "Servicio Militar",
-          title: "Servicio Premilitar - RI 18 Victoria CITE",
-          place: "Comandante de Compañía & Paramédico de Combate",
-          desc: "Desarrollo de liderazgo bajo presión, disciplina estricta y conocimientos avanzados en paramedicina táctica."
+          date: "2017 – 2018",
+          title: "Comandante de Compañía y Paramédico de Combate Táctico",
+          place: "Servicio Premilitar, RI 18 Victoria CITE",
+          desc: "Liderazgo y coordinación bajo presión, disciplina y paramedicina táctica."
         },
         school: {
           date: "Secundaria",
@@ -83,7 +89,11 @@ const translations = {
           desc: "Formación académica base."
         }
       },
-      downloadCV: "Descargar Hoja de Vida"
+      downloadCV: "Descargar Hoja de Vida",
+      cvOther: "CV in English",
+      languagesTitle: "Idiomas",
+      languages: [["Español", "Nativo"], ["Inglés", "B1, intermedio"]],
+      photoAlt: "Retrato de Ebvam Zambrana"
     },
     // --- NUEVA SECCIÓN: PROYECTOS ---
     projects: {
@@ -93,7 +103,7 @@ const translations = {
         shield: {
           title: "Escudo Ciudadano (Suite Integral)",
           type: "Desarrollo Móvil & Web Full Stack",
-          desc: "Desarrollo individual de un ecosistema complejo de seguridad compuesto por 3 aplicaciones sincronizadas."
+          desc: "Seguridad ciudadana y emergencias. Proyecto individual: panel web en React con mapas de calor y gráficos, API en Node.js con autenticación JWT y acceso por roles, y app policial, las tres sincronizadas."
         },
         wiltech: {
           title: "Wiltech Bolivia",
@@ -108,7 +118,7 @@ const translations = {
         nursing: {
           title: "Colegio de Enfermeras (Univalle)",
           type: "Sistema de Gestión Clínica",
-          desc: "Plataforma digital para el control y seguimiento de expedientes de pacientes."
+          desc: "Proyecto académico en equipo: panel web para historiales médicos con módulos de establecimientos, personal, medicamentos y prescripciones, reportes en PDF y manual técnico."
         },
         loop: {
           title: "LoopShare",
@@ -161,15 +171,15 @@ const translations = {
       description: "I transform ideas into functional code. While my main focus is Frontend, I am capable of working on the Backend to build complete and scalable solutions.",
       btnPortfolio: "View Portfolio",
       btnAbout: "About Me",
-      audioSync: "Sync PC Audio",
-      audioStop: "Stop Effect",
       btnTalk: "Let’s talk",
       conceptArt: "Original concept art",
       introLabel: "Introduction",
       exploreWork: "Explore my work",
       workTitle: "From code to real life.",
       allProjects: "All projects",
-      profileTitle: "Beyond the screen."
+      profileTitle: "Beyond the screen.",
+      cvLink: "Download CV",
+      stackLabel: "Technologies I work with"
     },
     about: {
       title: "About Me",
@@ -191,44 +201,54 @@ const translations = {
       },
       timelineTitle: "Education & Experience",
       timeline: {
+        freelance: {
+          date: "2023 – Present",
+          title: "Freelance & Independent Software Developer",
+          place: "Cochabamba, Bolivia",
+          desc: "Websites, interactive catalogs and landing pages for clients; web applications and admin dashboards; API and web service integration."
+        },
         uni: {
-          date: "Present",
-          title: "Systems Engineering",
-          place: "UNIVALLE",
-          desc: "Advanced training in software development, systems architecture, and technology project management."
+          date: "2023 – Present",
+          title: "Bachelor’s Degree in Computer Systems Engineering",
+          place: "UNIVALLE, in progress",
+          desc: "Training in software development, systems architecture and technology project management."
         },
         tech: {
-          date: "Technician",
-          title: "Hardware & Maintenance Technician",
-          place: "ING DATA COMP",
-          desc: "Specialist in assembly, diagnostics, and repair of desktop computers, laptops, and printers."
-        },
-        admin: {
-          date: "Management",
-          title: "Business Administration",
-          place: "UMSS - Faculty of Economics (4 Semesters)",
-          desc: "Acquisition of solid foundations in resource management, economics, and business organization."
+          date: "2021 – 2022",
+          title: "Hardware Technician & Sales Advisor",
+          place: "ING DATA COMP & PS Gamers, Cochabamba",
+          desc: "Diagnosed, repaired, assembled and maintained computers; supported and advised customers on equipment and components."
         },
         gacip: {
-          date: "Volunteering",
-          title: "GACIP - Bolivian Police",
-          place: "Volunteer & Paramedic",
-          desc: "Community service with instruction in first aid and emergency response."
+          date: "2019 – 2021",
+          title: "Emergency Responder & Volunteer",
+          place: "GACIP, Bolivian Police",
+          desc: "Community service with first aid training and team emergency response."
+        },
+        admin: {
+          date: "2019 – 2020",
+          title: "Business Administration",
+          place: "UMSS, four semesters completed",
+          desc: "Foundations in resource management, economics and business organization."
         },
         military: {
-          date: "Military Service",
-          title: "Pre-military Service - RI 18 Victoria CITE",
-          place: "Company Commander & Combat Paramedic",
-          desc: "Development of leadership under pressure, strict discipline, and advanced knowledge in tactical paramedicine."
+          date: "2017 – 2018",
+          title: "Company Commander & Tactical Combat Medic",
+          place: "Pre-military Service, RI 18 Victoria CITE",
+          desc: "Leadership and coordination under pressure, discipline and tactical paramedicine."
         },
         school: {
           date: "High School",
           title: "Humanities Bachelor",
-          place: "Evangelical College Emanuel",
+          place: "Emanuel Evangelical School",
           desc: "Basic academic training."
         }
       },
-      downloadCV: "Download Resume"
+      downloadCV: "Download Resume",
+      cvOther: "CV en español",
+      languagesTitle: "Languages",
+      languages: [["Spanish", "Native"], ["English", "B1, intermediate"]],
+      photoAlt: "Portrait of Ebvam Zambrana"
     },
     // --- NEW SECTION: PROJECTS (ENGLISH) ---
     projects: {
@@ -238,7 +258,7 @@ const translations = {
         shield: {
           title: "Citizen Shield (Integral Suite)",
           type: "Mobile & Web Full Stack Dev",
-          desc: "Individual development of a complex security ecosystem composed of 3 synchronized applications."
+          desc: "Public safety and emergency management. Solo project: a React dashboard with heat maps and charts, a Node.js API with JWT authentication and role-based access, and a police app, all three synchronized."
         },
         wiltech: {
           title: "Wiltech Bolivia",
@@ -253,7 +273,7 @@ const translations = {
         nursing: {
           title: "Nursing College (Univalle)",
           type: "Clinical Management System",
-          desc: "Digital platform for the control and tracking of patient records."
+          desc: "Academic team project: a web dashboard for medical records with modules for health facilities, staff, medicines and prescriptions, PDF reports and a technical manual."
         },
         loop: {
           title: "LoopShare",

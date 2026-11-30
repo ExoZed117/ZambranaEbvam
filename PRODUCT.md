@@ -51,7 +51,8 @@ Presentar el trabajo, las habilidades y la trayectoria de Ebvam Brandon Zambrana
 
 ## Open Decisions
 
-- Pendiente confirmar la vigencia del perfil profesional. El contenido actual presenta al autor como estudiante de Ingeniería de Sistemas y desarrollador con enfoque frontend y capacidad backend. Conservarlo mientras el usuario no indique cambios; no tratar su vigencia como recién confirmada.
+- Perfil actualizado con el CV de noviembre 2026 (`public/cv/`, ES y EN): fechas, experiencia freelance, tecnologías e idiomas. El titular del hero y la biografía conservan el texto anterior del sitio; pendiente decidir si se alinean con "Desarrollador Frontend | Full Stack Jr.".
+- Nota previa: confirmar la vigencia del perfil profesional. El contenido actual presenta al autor como estudiante de Ingeniería de Sistemas y desarrollador con enfoque frontend y capacidad backend. Conservarlo mientras el usuario no indique cambios; no tratar su vigencia como recién confirmada.
 
 ## Product Principles
 

@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { animate, frame, motionValue } from 'motion';
+import { animate, frame, motionValue, scroll } from 'motion';
 
-// Cursor response for the hero.
+// Hero motion: cursor response plus the scroll exit.
+// - Scrolling away, the name sinks slower than the page, the two lines part and the crystal dims.
 // - EBVAM and ZAMBRANA VIA drift in opposite directions, so the title slides past the crystal apex.
 // - Crystal scene and apex cut move TOGETHER (same offset); otherwise the cut would drift out of register.
 // - A soft light follows the pointer with a springy lag.
@@ -33,6 +34,10 @@ export function useHeroPointer(heroRef) {
     const ny = motionValue(0);
     const sx = motionValue(0);
     const sy = motionValue(0);
+    const exit = motionValue(0);
+    let stopScroll = null;
+    const bottom = hero.querySelector('.monolith-bottom');
+    const fullname = hero.querySelector('.monolith-fullname');
     let rect = null;
     let scale = 1;
     let reach = 1;
@@ -60,15 +65,23 @@ export function useHeroPointer(heroRef) {
     const render = () => {
       const x = nx.get();
       const y = ny.get();
-      el.main.style.translate = `${-x * 14 * reach}px ${-y * 6 * reach}px`;
-      el.family.style.translate = `${x * 10 * reach}px ${y * 4 * reach}px`;
-      const crystal = `${x * 6 * reach}px ${y * 4 * reach}px`;
+      const p = exit.get();
+      const width = rect?.width || 0;
+      const height = rect?.height || 0;
+      el.main.style.translate = `${-x * 14 * reach - p * width * 0.1}px ${-y * 6 * reach + p * height * 0.3}px`;
+      el.family.style.translate = `${x * 10 * reach + p * width * 0.14}px ${y * 4 * reach}px`;
+      const crystal = `${x * 6 * reach}px ${y * 4 * reach + p * height * 0.14}px`;
       el.scene.style.translate = crystal;
       el.front.style.translate = crystal;
+      el.scene.style.opacity = el.front.style.opacity = String(1 - p * 0.65);
+      el.main.style.opacity = String(1 - p * 0.7);
+      el.family.style.opacity = String(1 - p * 0.6);
+      bottom.style.opacity = String(clamp(1 - p * 1.7, 0, 1));
+      fullname.style.translate = `0 ${p * height * 0.22}px`;
       el.spot.style.translate = `${sx.get()}px ${sy.get()}px`;
     };
     const scheduleRender = () => { frame.render(render); };
-    [nx, ny, sx, sy].forEach(value => value.on('change', scheduleRender));
+    [nx, ny, sx, sy, exit].forEach(value => value.on('change', scheduleRender));
 
     const applyTarget = () => {
       pending = false;
@@ -117,8 +130,9 @@ export function useHeroPointer(heroRef) {
     };
 
     const clear = () => {
-      [el.main, el.family, el.scene, el.front, el.spot].forEach(node => { node.style.translate = ''; });
+      [el.main, el.family, el.scene, el.front, el.spot, fullname].forEach(node => { node.style.translate = ''; });
       [el.scene, el.front].forEach(node => { node.style.scale = ''; });
+      [el.main, el.family, el.scene, el.front, bottom].forEach(node => { node.style.opacity = ''; });
       hero.classList.remove('pointer-on');
     };
 
@@ -128,6 +142,7 @@ export function useHeroPointer(heroRef) {
       running = true;
       measure();
       dirty = false;
+      stopScroll = scroll(progress => exit.set(progress), { target: hero, offset: ['start start', 'end start'] });
       if (finePointer.matches) {
         hero.addEventListener('pointerenter', onEnter);
         hero.addEventListener('pointermove', onMove, { passive: true });
@@ -142,10 +157,15 @@ export function useHeroPointer(heroRef) {
       hero.removeEventListener('pointermove', onMove);
       hero.removeEventListener('pointerleave', onLeave);
       cancelAnimationFrame(driftFrame);
-      [nx, ny, sx, sy].forEach(value => value.stop());
+      stopScroll?.();
+      stopScroll = null;
+      [nx, ny, sx, sy, exit].forEach(value => value.stop());
       nx.set(0);
       ny.set(0);
+      exit.set(0);
       clear();
+      // The resets above queue a render; clear again after it so no inline styles survive.
+      frame.postRender(clear);
     }
 
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });

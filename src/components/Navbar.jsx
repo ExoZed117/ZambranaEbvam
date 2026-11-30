@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
 import { useLanguage } from '../context/useLanguage';
 import './Navbar.css';
+import ScrollProgress from './ScrollProgress';
 
 export default function Navbar() {
   const { t, language, toggleLanguage } = useLanguage();
@@ -15,5 +16,5 @@ export default function Navbar() {
       {[["/", t.navbar.home], ["/proyectos", t.navbar.projects], ["/skills", t.navbar.skills], ["/sobre-mi", t.home.btnAbout]].map(([path, label]) => <NavLink key={path} to={path} end onClick={close}>{label}</NavLink>)}
     </nav>
     <div className="nav-tools"><button className="language-button" onClick={toggleLanguage} aria-label={language === 'es' ? 'Switch to English' : 'Cambiar a español'}><span className={language === 'es' ? 'selected' : ''}>ES</span><span aria-hidden="true">/</span><span className={language === 'en' ? 'selected' : ''}>EN</span></button><a className="nav-contact" href="https://wa.me/59178304012" target="_blank" rel="noopener noreferrer">{language === 'es' ? 'Hablemos' : 'Let’s talk'}<FiArrowUpRight aria-hidden="true"/></a><button ref={menuButton} className="menu-button" aria-controls="primary-navigation" aria-expanded={open} aria-label={language === 'es' ? 'Menú de navegación' : 'Navigation menu'} onClick={() => setOpen(value => !value)}>{open ? <FiX/> : <FiMenu/>}</button></div>
-  </div></header>;
+  </div><ScrollProgress/></header>;
 }

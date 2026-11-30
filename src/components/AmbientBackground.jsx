@@ -22,21 +22,10 @@ export default function AmbientBackground({ theme }) {
       sync();
     });
     observer.observe(element);
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    const sections = document.querySelectorAll('.career li');
-    sections.forEach(section => revealObserver.observe(section));
     document.addEventListener('visibilitychange', sync);
     motion.addEventListener('change', sync);
     return () => {
       observer.disconnect();
-      revealObserver.disconnect();
       document.removeEventListener('visibilitychange', sync);
       motion.removeEventListener('change', sync);
     };

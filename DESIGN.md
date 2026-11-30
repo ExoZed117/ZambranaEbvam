@@ -44,7 +44,7 @@ components:
 ---
 
 ## Overview
-Dirección A aprobada: monolito cinematográfico original, titular monumental y composición editorial asimétrica. Negro, violeta y magenta contenido. Los tokens (colores, `--gutter`, `--page-width`, `--border-strong`) viven en un único `:root` en `src/index.css`. Orden de estilos: `index.css` → `App.css` → `Cinematic.css` → `Monolith.css` (esta última es la capa final de overrides). No declarar tokens fuera de `index.css`.
+Dirección A aprobada: monolito cinematográfico original, titular monumental y composición editorial asimétrica. Negro, violeta y magenta contenido. Los tokens (colores, `--gutter`, `--page-width`, `--border-strong`) viven en un único `:root` en `src/index.css`. Orden de estilos: `index.css` → `App.css` → `Cinematic.css` → `Monolith.css` → `Scenes.css` (escenas de scroll, luz de puntero y cristal vivo; capa final). Los estilos de Sobre mí viven en `pages/About.css`. No declarar tokens fuera de `index.css`.
 
 ## Colors
 Texto claro y secundarios muted; violeta para estados activos y foco, magenta para gestos puntuales. Los tonos translúcidos, portadas por proyecto y radios rectos de Monolith son decisiones intencionales de esta dirección.
@@ -66,6 +66,12 @@ Portadas e identidad de esquinas rectas; botones del hero casi rectos. Evitar c�
 
 ## Components
 Hero `monolith-hero`, nombre/apellido en HTML, pieza visual original y controles reales. La franja `intro-strip` inmediatamente posterior conserva presentación y redes. Imagen local `/media/monolith-1800.jpg` con variante `/media/monolith-900.jpg`; es arte conceptual, no captura de proyecto. Ambiente CSS con pausa manual, pausa fuera de pantalla/pestaña oculta y respeto de `prefers-reduced-motion`. Foco visible de 2px con separación de 6px.
+
+## Motion
+Una escena propia por página, siempre ligada al scroll o al puntero: Inicio (salida del hero, banda de tecnologías, tarjetas ancladas, frase que se ilumina), Sobre mí (retrato recortado entre el nombre; línea de tiempo que se dibuja), Proyectos (portadas que se descubren y derivan), Habilidades (fichas escalonadas y luz bajo el puntero). Comunes: barra de lectura, cortina violeta entre rutas, botones magnéticos. El estado CSS por defecto es el legible; con `prefers-reduced-motion` no hay desplazamiento.
+
+## Portrait
+`public/media/ebvam-{520,900}.webp`: retrato en blanco y negro recortado (mismo del CV). No sustituir por recortes geométricos ni añadirle halos.
 
 ## Do's and Don'ts
 - Do conservar datos reales, ES/EN y enlaces existentes.

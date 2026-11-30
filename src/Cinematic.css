@@ -17,7 +17,7 @@ main { width: 100%; max-width: none; margin: 0; position: relative; isolation: i
 .social-links a { color: #dad5e2; }
 .home-feature { grid-template-columns: 1.2fr 1fr; }
 .home-profile { background: transparent; }
-.home-profile p, .about-bio { max-width: 65ch; }
+.home-profile p { max-width: 65ch; }
 
 /* CSS-only ambience. The whole layer is decorative and clipped to its own box. */
 .ambient-layer { position: absolute; inset: 0; z-index: -1; pointer-events: none; clip-path: inset(0); contain: paint; }
@@ -48,14 +48,12 @@ main { width: 100%; max-width: none; margin: 0; position: relative; isolation: i
 .motion-toggle { transition: background .2s, transform .16s var(--ease-out); }
 .motion-toggle:hover { background: #2b203c; }
 .motion-toggle:active { transform: scale(.95); }
-.career li.is-revealed { animation: career-arrive .8s cubic-bezier(.16,1,.3,1) both; }
 @keyframes atmosphere-drift { from { transform: translate3d(70px, -80px, 0) scale(.85); } to { transform: translate3d(-100px, 100px, 0) scale(1.12); } }
 @keyframes particles-drift { from { transform: translateY(25px); opacity: .25; } to { transform: translateY(-80px); opacity: .8; } }
 @keyframes technology-sweep { from { transform: translate3d(-90px, -100px, 0); opacity: .25; } to { transform: translate3d(60px, 180px, 0); opacity: .85; } }
 @keyframes signal-travel { from { transform: translateX(0); opacity: .3; } to { transform: translateX(360px); opacity: 1; } }
 @keyframes signal-return { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-280px); opacity: .3; } }
 @keyframes signal-down { from { transform: translateY(0); opacity: .3; } to { transform: translateY(260px); opacity: 1; } }
-@keyframes career-arrive { from { transform: translateY(18px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
 
 /* Honest, individually composed editorial placeholders until real captures arrive. */
 .project-cover { position: relative; width: 100%; min-width: 0; aspect-ratio: 1.65; padding: clamp(24px, 3vw, 48px); display: flex; align-items: center; background: #171622; color: #e5dcee; }
@@ -110,9 +108,6 @@ main { width: 100%; max-width: none; margin: 0; position: relative; isolation: i
   .skill-list li:hover { background: #ad82e80d; color: #eadbff; }
   .skill-list li:hover > span { transform: translateY(-3px); color: #c2a0f0; }
 }
-.identity-mark { background: #c9c1d5; box-shadow: 0 30px 80px -50px #a25fe8; }
-.career { grid-template-columns: 1fr 2fr; }
-.career li { border-color: #6f517d; }
 
 @media (max-width: 900px) {
   .project-gallery { gap: 52px 28px; }
@@ -147,12 +142,12 @@ main { width: 100%; max-width: none; margin: 0; position: relative; isolation: i
   .cover-logistics span { font-size: 40px; }
   .cover-osdav span:first-child { font-size: clamp(40px, 14vw, 64px); }
   .cover-coffee span:first-child { font-size: 44px; }
-  .skill-group, .career { grid-template-columns: 1fr; }
+  .skill-group { grid-template-columns: 1fr; }
   .skill-list { gap: 8px; }
   .skill-list li { padding-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ambient-light, .ambient-particles, .ambient-scan, .connection-node, .career li.is-revealed { animation: none !important; }
+  .ambient-light, .ambient-particles, .ambient-scan, .connection-node { animation: none !important; }
   .motion-toggle { display: none; }
   .cover-content > div, .skill-list li, .skill-list li > span { transition: none; }
 }

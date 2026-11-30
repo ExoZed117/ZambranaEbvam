@@ -2,12 +2,12 @@ import React from 'react';
 // Importación de iconos
 import {
   FaHtml5, FaCss3Alt, FaJs, FaPython, FaPhp, FaReact, FaNodeJs,
-  FaLaravel, FaFigma, FaTrello, FaGithub, FaTerminal
+  FaLaravel, FaFigma, FaTrello, FaGithub, FaTerminal, FaDatabase, FaServer
 } from 'react-icons/fa';
 import {
   SiTypescript, SiKotlin, SiFlutter, SiAndroidstudio, SiVite,
   SiCodeigniter, SiDotnet, SiMiro, SiNotion, SiCanva, SiMysql,
-  SiPhpmyadmin, SiOracle, SiMongodb, SiSupabase
+  SiPhpmyadmin, SiOracle, SiMongodb, SiSupabase, SiExpress, SiPostgresql, SiDocker, SiVercel, SiGit
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 
@@ -41,6 +41,7 @@ function Skills() {
     { name: "React Native", icon: <FaReact /> },
     { name: "Flutter", icon: <SiFlutter /> },
     { name: "Node.js", icon: <FaNodeJs /> },
+    { name: "Express", icon: <SiExpress /> },
     { name: "ASP.NET Core", icon: <SiDotnet /> },
     { name: "Laravel", icon: <FaLaravel /> },
     { name: "CodeIgniter 4", icon: <SiCodeigniter /> },
@@ -48,7 +49,9 @@ function Skills() {
 
   // --- 3. BASES DE DATOS ---
   const databases = [
+    { name: "PostgreSQL", icon: <SiPostgresql /> },
     { name: "MySQL", icon: <SiMysql /> },
+    { name: "SQL Server", icon: <FaDatabase /> },
     { name: "phpMyAdmin", icon: <SiPhpmyadmin /> },
     { name: "Supabase", icon: <SiSupabase /> },
     { name: "MongoDB", icon: <SiMongodb /> },
@@ -58,7 +61,11 @@ function Skills() {
 
   // --- 4. HERRAMIENTAS & GESTIÓN ---
   const tools = [
+    { name: "Git", icon: <SiGit /> },
     { name: "GitHub Desktop", icon: <FaGithub /> },
+    { name: "Docker", icon: <SiDocker /> },
+    { name: "Vercel", icon: <SiVercel /> },
+    { name: "VPS", icon: <FaServer /> },
     { name: "Trello", icon: <FaTrello /> },
     { name: "Notion", icon: <SiNotion /> },
     { name: "Miro", icon: <SiMiro /> },
@@ -72,7 +79,7 @@ function Skills() {
     <div className="skills-intro"><span aria-hidden="true">&lt;/&gt;</span><p>{language === 'es' ? 'De la interfaz a la lógica. Las herramientas detrás de mi trabajo.' : 'From interface to logic. The tools behind my work.'}</p></div>
     {Object.entries(groups).map(([key, skills]) => <section className="skill-group" data-reveal="" key={key} aria-labelledby={`group-${key}`}>
       <h2 id={`group-${key}`}>{t.skills.categories[key]}</h2>
-      <ul className="skill-list">{skills.map(skill => <li key={skill.name}><span aria-hidden="true">{skill.icon}</span>{skill.name}</li>)}</ul>
+      <ul className="skill-list">{skills.map((skill, i) => <li key={skill.name} data-spot="" style={{ '--i': i }}><span aria-hidden="true">{skill.icon}</span>{skill.name}</li>)}</ul>
     </section>)}
   </div>;
 }

@@ -4,7 +4,7 @@
   font-weight: 700;
   font-display: swap;
 }
-.site-header { background: #07060bf5; border-bottom-color: #403747; }
+.site-header { background: var(--background); border-bottom-color: #403747; }
 .nav-shell { height: 76px; }
 .wordmark { font-size: 34px; }
 .wordmark span { color: var(--magenta); }
@@ -89,11 +89,6 @@ main:has(.ambient-layer[data-running='true']) .monolith-foreground .hero-artwork
 .skills-intro > span { font-size: 110px; line-height: 1; }
 .skill-list li { min-height: 64px; font-size: 16px; }
 .skill-list li > span { font-size: 28px; }
-.about-intro { grid-template-columns: .8fr 1.6fr; align-items: center; }
-.identity-mark { border-radius: 0; background: #e1dce9; box-shadow: none; }
-.about-bio { font-size: clamp(20px, 2vw, 30px); line-height: 1.6; }
-.specialties > h2, .career > h2 { font-family: Syncopate, Space, sans-serif; text-transform: uppercase; font-size: clamp(22px, 2.3vw, 34px); }
-.career { grid-template-columns: 1fr 1.6fr; gap: 80px; }
 .site-footer { background: #0e0915; }
 @keyframes monolith-breathe { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.055) translateY(-.7%); } }
 @keyframes page-arrive { from { transform: translateY(12px); opacity: .65; } to { transform: translateY(0); opacity: 1; } }
@@ -123,7 +118,6 @@ main:has(.ambient-layer[data-running='true']) .monolith-foreground .hero-artwork
   .cover-shield > span { font-size: 26px; }
   .skill-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill-list li { font-size: 14px; }
-  .career { gap: 32px; }
 }
 @media (max-width: 600px) {
   .nav-shell { height: 70px; }
@@ -160,12 +154,10 @@ main:has(.ambient-layer[data-running='true']) .monolith-foreground .hero-artwork
   .skills-intro { gap: 24px; padding-bottom: 40px; }
   .skills-intro > span { font-size: 54px; }
   .skills-intro p { font-size: 16px; }
-  .skill-group, .career, .about-intro { grid-template-columns: 1fr; }
+  .skill-group { grid-template-columns: 1fr; }
   .skill-group { gap: 24px; padding: 32px 0; }
   .skill-group h2 { font-size: 18px; max-width: none; }
   .skill-list li { font-size: 12px; min-height: 56px; }
-  .career { gap: 16px; }
-  .about-bio { font-size: 20px; }
 }
 
 /* Pointer light: follows the cursor (useHeroPointer). Above the crystal, below the title lines and controls. */

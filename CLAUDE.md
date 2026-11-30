@@ -16,6 +16,8 @@ Comandos: `npm run dev` · `npm run lint` · `npm run build`.
 - Nada de animación en acciones de teclado/alta frecuencia. La capa ambiente puede ser protagonista; mantiene botón de pausa y pausa fuera de pantalla.
 - Cristal y recorte del ápice se mueven siempre juntos (mismo transform sobre `.monolith-scene` y `.monolith-foreground`); si no, el recorte se desalinea.
 - Respuesta al cursor del hero: `src/hooks/useHeroPointer.js` (Motion). Escribe solo las propiedades independientes `translate`/`scale`, para no pisar las animaciones de `transform` del intro. Solo ratón/lápiz; en táctil, deriva lenta mientras la capa ambiente corre; nada bajo reduced-motion.
+- Escenas de scroll: usar `useScrub` / `useParallax` (`src/hooks/useScrollFx.js`, Motion `scroll`) y escribir solo `translate`, `scale` u `opacity`. Luz y magnetismo: `usePointerFx` + atributo `data-spot`.
+- Datos de proyectos en `src/data/projects.js`; CV descargable en `public/cv/` (si cambia el CV, actualizar también `LanguageContext.jsx`).
 - El intro del hero se reproduce una vez por carga de página (variable de módulo en `Home.jsx`), no al volver a Inicio dentro de la SPA.
 
 ## Responsive y flujo
