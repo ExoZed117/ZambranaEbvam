@@ -5,15 +5,18 @@ import { crystal, seeded, PROJECT_SHAPES } from './shapes';
 const VERT = `#version 300 es
 layout(location=0) in vec3 aPos;
 layout(location=1) in vec3 aBary;
+layout(location=2) in vec3 aNormal;
 uniform mat4 uProj, uView, uModel;
 uniform vec2 uShift;
 out vec3 vWorld;
 out vec3 vBary;
+out vec3 vNormal;
 out float vHeight;
 void main() {
   vec4 world = uModel * vec4(aPos, 1.0);
   vWorld = world.xyz;
   vBary = aBary;
+  vNormal = mat3(uModel) * aNormal; // rotation and uniform scale only
   vHeight = aPos.y;
   gl_Position = uProj * uView * world;
   gl_Position.xy += uShift * gl_Position.w;
@@ -23,6 +26,7 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec3 vWorld;
 in vec3 vBary;
+in vec3 vNormal;
 in float vHeight;
 uniform vec3 uCam;
 uniform float uLight;   // overall brightness of this shard
@@ -33,7 +37,7 @@ out vec4 outColor;
 float softbox(vec3 r, vec3 dir, float tight) { return smoothstep(tight, 1.0, dot(r, normalize(dir))); }
 
 void main() {
-  vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));
+  vec3 n = normalize(vNormal);
   vec3 v = normalize(uCam - vWorld);
   if (dot(n, v) < 0.0) n = -n;
   vec3 r = reflect(-v, n);
@@ -49,7 +53,9 @@ void main() {
   float core = smoothstep(1.6, -0.2, abs(vHeight)) * 0.025;
   float shade = 0.022 + diffuse * 0.13 + core + env * (0.55 + 0.45 * fresnel) + fresnel * 0.3;
 
-  vec3 width = fwidth(vBary) * 1.25;
+  // Hidden edges have a constant barycentric, so fwidth is 0 and smoothstep(0, 0, x) is undefined
+  // (visible as grain on some GPUs). The floor keeps it defined.
+  vec3 width = max(fwidth(vBary) * 1.25, vec3(0.0001));
   vec3 inside = smoothstep(vec3(0.0), width, vBary);
   float edge = 1.0 - min(min(inside.x, inside.y), inside.z);
   shade += edge * uEdge * (0.35 + 0.65 * (fresnel + env));
@@ -190,7 +196,7 @@ export function createScene(canvas, { reduced = false } = {}) {
       { sides: 5, radius: 0.32, body: 1.3, top: 0.7, bottom: 0.35, seed: 59 },
     ].map(spec => crystal(spec))
       .concat(PROJECT_KEYS.map(key => PROJECT_SHAPES[key].build()))
-      .map(data => vao(data, [[0, 0], [1, 12]], 24));
+      .map(data => vao(data, [[0, 0], [1, 12], [2, 24]], 36));
     const rand = seeded(97);
     const points = new Float32Array(DUST * 3);
     for (let i = 0; i < DUST; i += 1) points.set([(rand() - 0.5) * 14, (rand() - 0.5) * 8, (rand() - 0.5) * 9 - 1], i * 3);

@@ -18,7 +18,7 @@ const GROUPS = {
 export default function Skills() {
   const { t, language } = useLanguage();
   return <>
-    <Chapter id="portada" pose="cluster" label={t.navbar.skills}>
+    <Chapter id="portada" pose="cluster" label={t.navbar.skills} className="wide">
       <Title as="h1" className="page-title" lines={[t.skills.title]} />
       <p className="lead">{t.skills.subtitle}</p>
       <p className="kind">{language === 'es' ? 'De la interfaz a la lógica. Las herramientas detrás de mi trabajo.' : 'From interface to logic. The tools behind my work.'}</p>

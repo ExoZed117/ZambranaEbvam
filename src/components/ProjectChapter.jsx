@@ -5,7 +5,7 @@ import Chapter, { Title } from './Chapter';
 export default function ProjectChapter({ project }) {
   const { t, language } = useLanguage();
   const copy = t.projects.list[project.key];
-  const stack = (language === 'en' ? project.stack.replaceAll('Base de Datos', 'Database') : project.stack).split(' / ');
+  const stack = (language === 'en' ? project.stack.split('Base de Datos').join('Database') : project.stack).split(' / ');
 
   return <Chapter id={project.key} pose={`project:${project.key}`} label={copy.title}>
     <Title lines={[copy.title]} />

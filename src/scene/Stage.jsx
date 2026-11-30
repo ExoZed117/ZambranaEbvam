@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createScene } from './engine';
+import { watchMedia } from '../media';
 
 // The fixed 3D layer. It reads the page's `[data-pose]` sections and turns scroll position into
 // a continuous chapter number for the engine (2.5 = halfway between sections 2 and 3).
@@ -14,8 +15,7 @@ export default function Stage({ routeKey, paused, onAvailability, railLabel }) {
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = () => setReduced(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
+    return watchMedia(query, onChange);
   }, []);
 
   useEffect(() => {

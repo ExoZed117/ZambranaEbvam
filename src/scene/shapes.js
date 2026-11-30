@@ -1,18 +1,32 @@
 // Geometry for the scene: the cluster crystals and one faceted shape per project.
-// Every function returns a Float32Array of [x, y, z, baryX, baryY, baryZ] triangles; the barycentric
-// values drive the thin edge lines in the shader. Normals are derived per fragment, so winding is free.
+// Every function returns a Float32Array of [position, barycentric, normal] vertices (9 floats each).
+// Barycentric values drive the thin edge lines. Face normals are computed once here, and the shader
+// flips them toward the camera, so winding is free.
 
 export const seeded = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+function faceNormal(a, b, c) {
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const length = Math.hypot(n[0], n[1], n[2]);
+  return length > 1e-9 ? n.map(value => value / length) : [0, 0, 1];
+}
 
 function builder() {
   const data = [];
   // `hide` lists vertices whose opposite edge is not drawn (the diagonal inside a flat face).
-  const tri = (a, b, c, ...hide) => [a, b, c].forEach((point, i) => {
-    const bary = [0, 0, 0];
-    bary[i] = 1;
-    hide.forEach(index => { bary[index] = 1; });
-    data.push(...point, ...bary);
-  });
+  const tri = (a, b, c, ...hide) => {
+    const normal = faceNormal(a, b, c);
+    // A collapsed triangle (poles of the surfaces) covers no pixels; leave it out.
+    if (normal[0] === 0 && normal[1] === 0 && normal[2] === 1 && Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-9) return;
+    [a, b, c].forEach((point, i) => {
+      const bary = [0, 0, 0];
+      bary[i] = 1;
+      hide.forEach(index => { bary[index] = 1; });
+      data.push(...point, ...bary, ...normal);
+    });
+  };
   const quad = (a, b, c, d) => { tri(a, b, c, 1); tri(a, c, d, 2); };
   return { tri, quad, done: () => new Float32Array(data) };
 }

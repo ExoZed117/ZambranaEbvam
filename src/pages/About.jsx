@@ -6,7 +6,7 @@ import Contact from '../components/Contact';
 export default function About() {
   const { t } = useLanguage();
   return <>
-    <Chapter id="perfil" pose="scatter" label={t.about.title}>
+    <Chapter id="perfil" pose="scatter" label={t.about.title} className="wide">
       <div className="about-head">
         <img className="portrait" src="/media/ebvam-520.webp" srcSet="/media/ebvam-520.webp 520w, /media/ebvam-900.webp 831w" sizes="150px" width="520" height="820" alt={t.about.photoAlt} />
         <Title as="h1" className="page-title" lines={[t.about.title]} />
