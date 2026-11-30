@@ -19,6 +19,11 @@ Comandos: `npm run dev` · `npm run lint` · `npm run build`.
 ## Contenido
 - Proyectos en `src/data/projects.js` (textos en `LanguageContext.jsx`). CV en `public/cv/`; si cambia el CV, actualizar también los textos.
 
+## Compatibilidad
+- Objetivo de build en `vite.config.js`: Chrome/Edge 80, Firefox 78, Safari 13. No usar sin respaldo: `popover`, `:has()`, `replaceAll`, `svh`/`lvh`, `overflow: clip`, `padding-inline`, ni `translate:` para colocar elementos.
+- Media queries en JS con `watchMedia` (`src/media.js`). Sin WebGL2 se ve `crystals.jpg`; sin JavaScript, el bloque `.boot` de `index.html` (mantener sus enlaces al día).
+- En shaders, `smoothstep` nunca con ambos bordes iguales (produce grano en algunas GPU).
+
 ## Responsive y flujo
 - Breakpoints únicos: 600 / 900. Probar 320, 390, 768, 844×390, 1366×768, 1920.
 - Rama `redesign/neo-cyber-2026`; no tocar `main`; no publicar sin pedirlo. Verificar antes de dar por terminado.
