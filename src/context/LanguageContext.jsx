@@ -156,6 +156,14 @@ const translations = {
         tools: "Herramientas & Gestión"
       }
     },
+    motion: {
+      title: "Tu sistema tiene las animaciones desactivadas.",
+      body: "Por eso la página se ve quieta. Si quieres, puedes activarlas solo aquí.",
+      enable: "Activar animaciones",
+      keep: "Dejarla quieta",
+      on: "Reducir animaciones",
+      off: "Activar animaciones"
+    },
     footer: {
       rights: "Todos los derechos reservados.",
       madeWith: "Hecho con React & Vite."
@@ -314,6 +322,14 @@ const translations = {
         databases: "Data Management",
         tools: "Tools & Management"
       }
+    },
+    motion: {
+      title: "Your system has animations turned off.",
+      body: "That is why the page looks still. You can turn them on just for this site.",
+      enable: "Turn on animations",
+      keep: "Keep it still",
+      on: "Reduce animations",
+      off: "Turn on animations"
     },
     footer: {
       rights: "All rights reserved.",
