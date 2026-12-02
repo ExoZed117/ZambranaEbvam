@@ -9,14 +9,17 @@ import About from './pages/About';
 import Skills from './pages/Skills';
 import { LanguageProvider } from './context/LanguageContext';
 import { useLanguage } from './context/useLanguage';
+import { useMotion } from './useMotion';
+import MotionNotice from './components/MotionNotice';
 
 function Portfolio() {
   const { pathname } = useLocation();
   const { t, language } = useLanguage();
   const previousPath = useRef(pathname);
-  const [canPause, setCanPause] = useState(false);
+  const [webgl, setWebgl] = useState(false);
   const [paused, setPaused] = useState(false);
-  const onAvailability = useCallback(value => setCanPause(value), []);
+  const onAvailability = useCallback(value => setWebgl(value), []);
+  const motion = useMotion();
 
   useEffect(() => {
     const names = { '/': t.navbar.home, '/proyectos': t.navbar.projects, '/skills': t.navbar.skills, '/sobre-mi': t.home.btnAbout };
@@ -32,8 +35,10 @@ function Portfolio() {
 
   return <>
     <a className="skip-link" href="#main-content">{language === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
-    <Navbar canPause={canPause} paused={paused} onTogglePause={() => setPaused(value => !value)} />
-    <Stage routeKey={`${pathname}:${language}`} paused={paused} onAvailability={onAvailability} railLabel={language === 'es' ? 'Secciones' : 'Sections'} />
+    <Navbar canPause={webgl && !motion.reduced} paused={paused} onTogglePause={() => setPaused(value => !value)}
+      motionPref={webgl && motion.osReduced ? { on: motion.optIn, toggle: motion.optIn ? motion.disable : motion.enable } : null} />
+    <Stage routeKey={`${pathname}:${language}`} paused={paused} reduced={motion.reduced} onAvailability={onAvailability} railLabel={language === 'es' ? 'Secciones' : 'Sections'} />
+    {webgl && motion.osReduced && !motion.asked && <MotionNotice onEnable={motion.enable} onKeep={motion.disable} />}
     <main id="main-content" tabIndex={-1}>
       <div key={pathname}>
         <Routes>

@@ -1,22 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { createScene } from './engine';
-import { watchMedia } from '../media';
 
 // The fixed 3D layer. It reads the page's `[data-pose]` sections and turns scroll position into
 // a continuous chapter number for the engine (2.5 = halfway between sections 2 and 3).
-export default function Stage({ routeKey, paused, onAvailability, railLabel }) {
+export default function Stage({ routeKey, paused, reduced, onAvailability, railLabel }) {
   const canvas = useRef(null);
   const engine = useRef(null);
   const bar = useRef(null);
   const [chapters, setChapters] = useState([]);
   const [active, setActive] = useState(0);
-  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => setReduced(query.matches);
-    return watchMedia(query, onChange);
-  }, []);
 
   useEffect(() => {
     try {
@@ -26,7 +18,7 @@ export default function Stage({ routeKey, paused, onAvailability, railLabel }) {
       engine.current = null;
     }
     document.documentElement.classList.toggle('no-webgl', !engine.current);
-    onAvailability(Boolean(engine.current) && !reduced);
+    onAvailability(Boolean(engine.current));
     const onPointer = event => {
       if (event.pointerType === 'touch') return;
       engine.current?.setPointer((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
